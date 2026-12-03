@@ -18,6 +18,8 @@ export default {
         '.github/workflows/**',
         '.forgejo/workflows/**',
         'bun.lock',
+        // Written by semantic-release.
+        'CHANGELOG.md',
         // Frozen regression supplied by the factory; preserve its committed bytes.
         'src/lib/tooling.test.ts',
     ],
