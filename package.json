@@ -39,42 +39,27 @@
     "init": "bun run scripts/init.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "lint": "oxlint -c oxlint.config.mjs --deny-warnings . && oxfmt -c oxfmt.config.mjs --check .",
-    "lint:fix": "oxlint -c oxlint.config.mjs --fix --deny-warnings . && oxfmt -c oxfmt.config.mjs --write .",
-    "format": "oxfmt -c oxfmt.config.mjs --write .",
-    "format:check": "oxfmt -c oxfmt.config.mjs --check .",
+    "lint": "vp lint --deny-warnings && vp fmt --check",
+    "lint:fix": "vp lint --fix --deny-warnings || vp lint --fix --deny-warnings && vp fmt",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
     "audit": "fallow-audit",
-    "prepare": "husky",
+    "prepare": "vp config --no-agent",
     "release": "semantic-release",
     "typecheck": "astro check"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,astro}": [
-      "oxlint -c oxlint.config.mjs --fix --deny-warnings --no-error-on-unmatched-pattern",
-      "oxfmt -c oxfmt.config.mjs --write --no-error-on-unmatched-pattern"
-    ],
-    "*.{json,jsonc,css,html,md,mdx,yaml,yml}": "oxfmt -c oxfmt.config.mjs --write --no-error-on-unmatched-pattern"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@astrojs/compiler-rs": "0.5.2",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "@imapps/oxc-config": "9.3.0",
-    "@oxlint/plugins": "1.96.0",
+    "@imapps/oxc-config": "9.4.0",
+    "@imapps/release-config": "9.4.0",
     "@playwright/test": "^1.62.0",
-    "@semantic-release/changelog": "^7.0.0",
-    "@semantic-release/commit-analyzer": "^13.0.1",
-    "@semantic-release/git": "^11.0.1",
-    "@semantic-release/npm": "^13.2.0",
-    "@semantic-release/release-notes-generator": "^14.1.1",
     "@types/node": "^26.1.1",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.2.0",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
     "semantic-release": "^25.0.9",
     "typescript": "^5.9.2",
+    "vite-plus": "1.6.0",
     "vitest": "^4.1.10"
   }
 }
