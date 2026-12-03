@@ -11,7 +11,7 @@ function withProject(run: (directory: string) => void) {
     const directory = mkdtempSync(join(root, 'tooling-test-boundaries-'));
 
     try {
-        for (const name of ['package.json', 'oxlint.config.mjs', 'oxfmt.config.mjs', '.gitignore']) {
+        for (const name of ['package.json', 'vite.config.ts', '.gitignore']) {
             copyFileSync(join(root, name), join(directory, name));
         }
 
